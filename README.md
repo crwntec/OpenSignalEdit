@@ -52,3 +52,7 @@ desktop/   the Windows app (WinForms + WebView2, .NET Framework 4.8) that hosts 
 packer/    puts a layout into a copy of the game; also extracts tile graphics for development
 docs/      documentation
 ```
+
+## License
+
+OpenSignalEdit is licensed under the [GNU General Public License v3.0](LICENSE).
