@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'DB Serif';
+  src: url('/fonts/DB Serif.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

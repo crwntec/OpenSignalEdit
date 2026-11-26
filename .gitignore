@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules/
+dist/
+bin/
+obj/
+publish/
+*.user
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+
+# Game content: extracted locally from the user's own game, never committed
+editor/.tiles/
+editor/.generated/
+editor/public/fonts/

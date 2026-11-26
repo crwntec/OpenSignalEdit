@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- net48 like the packer (its ResourceWriter output must match the game's .NET 2.0 format).
+         .NET Framework 4.8 ships with Windows 10/11, so the app needs no runtime of its own. -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>OpenSignalEdit</AssemblyName>
+    <RootNamespace>OpenSignalEdit.Desktop</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>0.1.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>icon/app.ico</ApplicationIcon>
+    <FrontendDir>$(MSBuildThisFileDirectory)..\editor\</FrontendDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <ProjectReference Include="..\packer\Layoutpack.csproj" />
+  </ItemGroup>
+
+  <!-- Release builds rebuild the React frontend first; pass -p:SkipFrontend=true to use the existing dist. -->
+  <Target Name="BuildFrontend" BeforeTargets="Build" Condition="'$(Configuration)' == 'Release' And '$(SkipFrontend)' != 'true'">
+    <Exec Command="bun run build" WorkingDirectory="$(FrontendDir)" />
+  </Target>
+
+  <!-- Items are collected inside the targets so files produced by BuildFrontend are seen. -->
+  <Target Name="CopyFrontend" AfterTargets="Build">
+    <ItemGroup>
+      <FrontendFile Include="$(FrontendDir)dist\**\*" />
+    </ItemGroup>
+    <Error Condition="'@(FrontendFile)' == ''" Text="No frontend build in $(FrontendDir)dist. Run 'bun run build' in editor first." />
+    <RemoveDir Directories="$(OutDir)wwwroot" />
+    <Copy SourceFiles="@(FrontendFile)" DestinationFiles="@(FrontendFile->'$(OutDir)wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+  <Target Name="PublishFrontend" AfterTargets="Publish">
+    <ItemGroup>
+      <FrontendFile Include="$(FrontendDir)dist\**\*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(PublishDir)wwwroot" />
+    <Copy SourceFiles="@(FrontendFile)" DestinationFiles="@(FrontendFile->'$(PublishDir)wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+</Project>
