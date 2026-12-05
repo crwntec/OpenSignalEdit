@@ -28,6 +28,7 @@ Windows SmartScreen may warn about an unknown publisher on first start, because 
 4. Start the exported game from *Settings → Game → Start exported game*.
 
 Projects are saved as `.json` files; the last one is reopened on start.
+You can find an example under docs/lengerich_lf.json. Download it and compile it to start playing.
 
 ## Supported games
 
