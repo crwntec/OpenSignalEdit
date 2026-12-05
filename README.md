@@ -28,7 +28,17 @@ Windows SmartScreen may warn about an unknown publisher on first start, because 
 4. Start the exported game from *Settings → Game → Start exported game*.
 
 Projects are saved as `.json` files; the last one is reopened on start.
-You can find an example under docs/lengerich_lf.json. Download it and compile it to start playing.
+
+## Play Lengerich
+
+Want to play right away? **Lengerich (Westf)** is a finished layout with 75 trains, built with
+OpenSignalEdit on top of Zentralstellwerk Würzburg Hbf:
+
+1. Download [`docs/lengerich_lf.json`](docs/lengerich_lf.json) (*Download raw file*).
+2. In OpenSignalEdit choose your Würzburg installation, then *File → Open* the downloaded file.
+3. Click **Export all**, then start `Documents\OpenSignalEdit\Lengerich\Lengerich.exe`.
+
+Details, updating and troubleshooting: [docs/lengerich.md](docs/lengerich.md).
 
 ## Supported games
 
@@ -41,6 +51,7 @@ You can find an example under docs/lengerich_lf.json. Download it and compile it
 
 ## Documentation
 
+- [Lengerich](docs/lengerich.md): download and install the example layout
 - [Architecture](docs/architecture.md): how editor, desktop app and packer fit together
 - [Development](docs/development.md): building from source, the dev server, releases
 - [File formats](docs/formats/): what the game reads from a layout, as far as it is known
